@@ -17,7 +17,7 @@ canvas,#loading,#intro,#play{position:absolute;inset:0;width:100%;height:100%;to
 svg{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px;flex:none}
 button{display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:650;color:inherit;border:1px solid #fff8d999;background:var(--glass);border-radius:28px;min-height:46px;min-width:46px;padding:0 10px;touch-action:none;box-shadow:0 3px 9px #0b365024}
 button:active{transform:scale(.95)}
-#intro{display:flex;align-items:center;justify-content:space-between;flex-direction:column;text-align:center;padding:calc(var(--t) + 6dvh) 0 calc(var(--b) + 3dvh);background:linear-gradient(#0543775c,transparent 43%,transparent 59%,#08324bbd)}
+#intro{display:flex;align-items:center;justify-content:space-between;flex-direction:column;text-align:center;padding:calc(var(--t) + 2.8dvh) 0 calc(var(--b) + 3dvh);background:linear-gradient(#0543775c,transparent 43%,transparent 59%,#08324bbd)}
 .heading{text-shadow:0 3px 13px #155277a6}
 .label{display:flex;align-items:center;justify-content:center;gap:13px;font:600 12px/1.4 Georgia,serif;letter-spacing:3px}
 .label i{height:1px;width:32px;background:currentColor;position:relative}
@@ -26,7 +26,7 @@ button:active{transform:scale(.95)}
 h1,h2{font-family:STKaiti,KaiTi,"Noto Serif SC",serif;margin:0}
 h1{font-size:clamp(50px,16vw,86px);line-height:1.48;letter-spacing:.07em;transform:skew(-7deg) rotate(-4deg);text-shadow:0 3px #207691,0 6px 24px #063a6277;position:relative}
 h1 svg{position:absolute;right:-14px;top:-5px;color:var(--sun);width:28px;height:28px;transform:rotate(32deg)}
-p{margin:0}.heading p{letter-spacing:3px;font-size:15px}
+p{margin:0}.heading p{letter-spacing:clamp(.5px,1vw,2.5px);font-size:clamp(12px,3.65vw,15px);line-height:1.55;max-width:93vw;margin-inline:auto}
 .entry{width:min(285px,79vw);display:grid;justify-items:center;gap:12px}
 .entry label{border-bottom:1px solid #fff3cda1;padding:6px 10px;display:flex;align-items:center;gap:10px;text-shadow:0 2px 6px #123}
 .entry input{font:inherit;outline:none;color:white;letter-spacing:1px;width:9em;background:none;border:none;text-align:center;text-shadow:0 2px 6px #123;user-select:text;touch-action:manipulation}
@@ -126,7 +126,7 @@ h1{font-size:min(8vw,12dvh)}
 <div id="loading">正在唤醒群岛的风…</div>
 <section id="intro" hidden>
  <div class="heading"><div class="label"><i></i> WINDPOST ISLES <i></i></div>
-  <h1>风邮群岛<svg><use href="#wing"/></svg></h1><p>四封假信退回今夜，明天还肯收下我们吗？</p></div>
+  <h1>风邮群岛<svg><use href="#wing"/></svg></h1><p>四封退信，姐姐最后一页写了什么？</p></div>
  <div class="entry"><label><svg><use href="#letter"/></svg><input id="pilot" aria-label="飞行员昵称" placeholder="飞行员昵称" maxlength="12" autocomplete="off" spellcheck="false"></label>
   <button class="cta" id="start">读取银信</button><small id="profile">昵称和进度保存在本机</small></div>
 </section>
@@ -3028,52 +3028,52 @@ const white=0xfff4ce,gold=0xffb831,red=0xd84736,blue=0x146278,navy=0x173856,wood
 const mats=new Map(),shapes=new Map(),islands=[
   {name:'风邮总站',x:0,z:0,y:0,r:16,c:0x97d670,ink:red},
     {name:'麦穗风车',x:0,z:-86,y:3,r:18,c:0xd6cf64,ink:0xd05731,
-     speaker:'麦穗',role:'白鹭号幸存者 · 风车修理师',
-      caseNo:'退信 01',caseTitle:'最旧的一封信，压在面粉罐下',evidence:'麦穗第二年就认出了假信。她把最旧那封压在面粉罐下，怕铺子一停，再也没人来敲门。',
-     arrival:'风车的四片叶只剩一片还转。面粉香从门缝里飘出来，像一场还没停的旧雨。',
+     speaker:'麦穗',role:'白鹭号幸存者 · 风车面包师',
+     caseNo:'退信 01',caseTitle:'面粉罐下的七年草稿',evidence:'第一片残页只露出一个“小”字。退信背面，麦穗写着：“别再借她的名字，替我们把明天撑下去。”面粉罐下压着七年的草稿。',
+     arrival:'风车只剩一片叶还在转。麦穗没有先拆退信，只把一碗面推到你面前，碗沿缺了一小块——那是青岚留下的。',
      note:'致麦穗：\n如果风车停了，就当姐姐已经回来。',
-      hook:'风车停了，七封假信摊在桌上。最旧那封信的背面，有一行被面粉蹭花的字。',
-      story:'风车停了。七封退信摊在桌上，最旧那封被面粉罐压住一角。\n\n麦穗没有先拆信。她先看了很久我写的“麦穗”。\n\n“第二年我就认出来了。”她说，“你学青岚，连最后一钩都要学。”\n\n她掀开面粉罐。下面除了旧信，还有一叠没有交出去的补助表。“他们问我，青岚是不是还会回来。我说是。”\n\n“我不是要那点补助。铺子一关，街上的人就再也不会来敲这扇门。”\n\n她把红铅笔折成两截，一截留给自己，一截推到我面前。',
-      prompt:'把假信钉上门板，铺子明早就会停业，街坊也会知道自己等了七年；先把门开一条缝，麦穗还能保住铺子，却要继续替沉默守夜。你愿意陪她一起停业，还是让她自己决定何时把真相说给街上听？',
+     hook:'麦穗风车的四片叶停了三片。面粉罐下压着一叠没有寄出的草稿，每一封都署着青岚的名字。',
+     story:'“第二年我就知道信不是你姐姐写的。”麦穗说，“你学她写‘麦穗’，一紧张，最后一钩就往上挑。”\n\n面粉罐下是七沓草稿。每一年，你都在废掉十几张纸后，才抄出一封像青岚的信。最后一张上，你把自己的名字写上去，又用墨水涂掉。\n\n“她写的是告别，你写的是求救。”麦穗把红铅笔折成两截，“可这条街不能靠几封假信活着。你也不能。”\n\n她把半截铅笔推到你面前。门后贴着今晚的营业牌：是让整条街知道这七年是谁在写信，还是只留一盏灶火，陪她把没说完的话说完？',
+     prompt:'营业牌还没翻面。把草稿贴出去，整条街都会知道这七年是谁在写信；只留下最旧的那封，铺子还能照常开门，但麦穗要陪你一起把今晚过完。你想让真相先敲门，还是先坐下来，陪她把七年的话说完？',
      choices:[
-         {id:'admit',label:'把七封假信钉上门板：先停业一天，再一起把风车修好',proof:'风车铺主动停业一天。小风在门板上承认仿了七封信，麦穗也写下自己第二年就认出了真相。',reply:'你从第二年拆起。每拆一封，就在背面写下那一年撒的谎，也写下那句想让麦穗安心的话。\n\n麦穗把停业牌挂出去，又在最下面添了一行：“明天重开，风车照修。”\n\n最后一封拆完，她把扳手塞给你：“铺子停一天不会塌。人一直躲，才会。”',after:'第二天清早，铺子前排队的人比从前少。麦穗却在门口支起一张修风车的桌子，第一只坏掉的小风车放在你手边。',echo:'铺子停一天不会塌。人一直躲，才会。'},
-        {id:'light',label:'把红铅笔留给麦穗：今天先不替她说完',proof:'风车铺照常开门，门口只挂一块“暂停接待一天”的小木牌。小风在灶火边向麦穗承认了七封假信，剩下的由她亲口说。',reply:'你没有碰七封信。你先承认自己仿了它们，也承认每次写到“麦穗”两个字，你都希望姐姐还坐在灶火边。\n\n麦穗听完，把最旧那封重新压回面粉罐下，却没有再把门关死。\n\n“我不替你保密。”她挂出“暂停接待一天”的木牌，“我只是还没想好，怎么把这一天说完。”\n\n灶火亮起来，两碗面搁在锅边，汤汽把信纸吹得轻轻发抖。',after:'第二天有人来问，麦穗没有把门关死。她先给对方盛了一碗面，再从七年前那个雨夜讲起。',echo:'我不替你保密。我只是还没想好，怎么把这一天说完。'}
+        {id:'admit',label:'把七年草稿贴上门板：今晚停业，把“我写不下去”说给整条街听',proof:'风车面包铺提前打烊。门板上贴着七年的废稿和小风的署名，麦穗在最后写下：“明天照常开门，面照常煮。”',reply:'你踩上凳子，把七沓草稿一张张贴上门板。风一吹，纸上全是同一个名字和越来越歪的笔画。\n\n麦穗在最后一张空白纸上写下：“今晚停业。小风来过了，我们终于不用再收假信。”\n\n街坊没有围过来质问。隔壁修钟的老伯放下两枚铜钉，替你把被风掀起的纸角按平。',after:'第二天清早，风车重新转起来。门口多了一只空碗，谁路过都可以往里放一句想对青岚说的话。',echo:'她写的是告别。你写的是求救。'},
+        {id:'light',label:'把最旧的信压回面粉罐：不关铺子，只留一盏灶火和一张空白信纸',proof:'麦穗把旧草稿收进面粉罐，在柜台留下空白信纸和红铅笔。小风第一次没有署“青岚”，只写下自己的名字。',reply:'你把最旧的那封放回罐底。麦穗没有关门，只把营业牌翻成“慢一点”。\n\n她抽出一张空白信纸放在你面前：“今年的信别学她了。想写什么就写什么，哪怕只写一句‘今天很累’。”\n\n你握起红铅笔。纸上落下“小风”两个字时，手抖得厉害，却比过去七年都轻。',after:'傍晚，风车慢悠悠地转。麦穗把那张只写了“小风”的信纸压在面粉罐上，说明天还要再添一句。',echo:'今年的信别学她了。哪怕只写一句“今天很累”。'}
      ]},
     {name:'蓝铃瀑布',x:91,z:-28,y:13,r:17,c:0x6dcc9d,ink:0x1596b1,
-      speaker:'澜',role:'蓝铃桥值桥人 · 那四十一秒的关桥人',
-      caseNo:'退信 02',caseTitle:'被擦掉的名字，替谁挡过风',evidence:'澜晚关了四十一秒桥门，又擦掉阿霁的幸存记录。阿霁也曾求她再藏一次，因为“幸存者”三个字太重。',
-     arrival:'瀑布把白灯的水汽吹上桥面。纸带压在栏杆下，蓝色墨迹像刚被雨洗过。',
-     hook:'蓝铃瀑布的白灯亮着。阿霁把一张被擦掉名字的旧纸带压在栏杆上。',
+     speaker:'澜',role:'蓝铃桥值桥人 · 那四十秒的关灯人',
+     caseNo:'退信 02',caseTitle:'被撕掉的四十秒',evidence:'第二片残页落着一个“别”字。蓝铃桥灯记录少了四十秒，页脚是澜的字：“那天我推迟关灯，不是等风，是等一个跑下桥的孩子。”',
+     arrival:'白灯在水雾里一明一灭。桥门半开，澜站在栏杆边，手里捏着半张被撕下的值班页。',
      note:'致澜：\n如果白铃再响，不要等我。先把桥门打开。',
-      story:'蓝铃桥下，白灯照着一卷泡软的纸带。四个人的名字里，阿霁那一行被人用蓝墨涂了三年。\n\n“你擦掉我，是怕考官问我，还是怕别人问我为什么不哭？”阿霁问。\n\n澜把停桥记录翻到最后一页。那四十一秒里，她晚关了桥门，也听见青岚在耳机里说“先别放人”。\n\n“我改你的档案，第一次是为了不让调查组把你当成活证据。”澜说，“第二次，是你自己求我。你说考前不想再听见‘幸存者’三个字。”\n\n阿霁没有反驳。那年她确实把笔塞给澜，求她把那一页藏起来。\n\n澜把考官证放在灯下：“明早复核。我的错我自己认。你的名字，要不要写回去，由你决定。”',
-      prompt:'把名字写回纸带，澜明早就会停职，阿霁也得带着三年的空白重新走进考场；把封套再留一夜，阿霁能先考完，却要继续借用“没有过去”的身份。你要让真相赶在考试前，还是把打开它的时间交还给阿霁？',
+     hook:'蓝铃桥的灯慢了四十秒。桥门记录被撕去一页，澜把那半页纸压在掌心，不让你看。',
+     story:'值班页上印着 23:46:39。记录写着：青岚的白鹭号已飞出风暴带，因抢救货箱返航。\n\n“那是假的。”澜把耳机推给你，“是我改的。”\n\n杂音里，先响起一个十二岁孩子的哭声，然后才是你的声音：“姐姐，我在桥上，你别走。”\n\n那晚你冲进暴雨，澜为了把跑到桥边的你拽回来，迟了四十秒才落闸关灯。青岚在频道里听见你的哭喊，掉头压低机头，把救生索垂到桥栏边。你被拉回来了，她却没能再把机头拉起来。\n\n“我改了记录，是怕你长大后知道，自己一句话把她叫了回来。”澜看着桥下的水，“可我藏了七年，也没能把那四十秒还给你。”',
+     prompt:'原始值班页还压在澜手里。交还航务处，澜会被停职，你也要在所有人面前再听一次十二岁的自己；封进桥灯盒，只有你们知道那四十秒，但每一次过桥，它都还会响。你想让记录如实见光，还是先替自己把钥匙留住？',
      choices:[
-         {id:'publish',label:'把阿霁的名字写回纸带：让澜停职，也让阿霁自己决定何时补考',proof:'纸带恢复阿霁的原名，澜停任考官并交出全部改档记录。阿霁没有替澜求情，也没有逼自己立刻考试，只把延期申请收进衣袋。',reply:'你把“值桥人：小风，十二岁”写回原处，又把阿霁的名字一笔一笔描清。蓝墨在灯下散开，像一块终于化掉的冰。\n\n澜伸手想接笔，阿霁先拿了过去。她在补考申请上写下“延期”，理由一栏只有一行：“我想先知道，每一道题从哪里来。”\n\n澜摘下考官证，放在那张申请表旁边。门外有人举起相机，她没有挡。',after:'蓝铃桥第二天停运检修。阿霁站在桥头做记录，临时访客证晃在胸前。她写得很慢，却再没有把名字藏在袖子里。',echo:'我想先知道，每一道题从哪里来。'},
-        {id:'hide',label:'把纸带装进蓝线封套：三年后的钥匙交给阿霁',proof:'阿霁的名字暂不公开，封套到期后只能由她亲手打开。澜停任考官，每天在桥头公示复核日期和原始记录。',reply:'你把纸带和改档记录装进同一个蓝线封套，在封口写下三年后的日期。澜签完最后一页，又把考官证压在封套上。\n\n“这不是替你遮住。”她对阿霁说，“是让我们都得站在真相前面，谁也别先绕过去。”\n\n阿霁没有道谢。她把钥匙挂到脖子上，问：“三年后，我要能自己打开。”澜点头。桥下没有铃响，公示牌上的日期在雨里亮了一夜。',after:'阿霁通过了考核，却没把正式工牌戴起来。钥匙仍挂在她脖子上，三年后的日期被红笔圈了两次。',echo:'这不是替你遮住。是让我们都得站在真相前面。'}
+        {id:'publish',label:'把原始值班页交还航务处：让那四十秒被如实记住',proof:'蓝铃桥停运半日。澜交还值班页，承认改档；小风在复核会上亲口说明那四十秒。回执上第一次写明：孩子没有过错，青岚因听见呼救返航。',reply:'你把原始值班页递给复核员。澜没有辩解，只把自己的值桥证放在纸页旁边。\n\n“记录是我改的。那个孩子没有错。”她说，“十二岁的人在桥上喊姐姐，本来就该有人回头。”\n\n轮到你时，你听见录音里的自己哭得喘不上气。你握紧话筒，只说了一句：“她回来不是因为我做错了，是因为她爱我。”',after:'桥头换上新灯牌：“本桥记录每一次呼救。”澜被调去白班，每天仍来检查那盏灯。',echo:'她回来不是因为我做错了，是因为她爱我。'},
+        {id:'hide',label:'把值班页封进桥灯盒：钥匙分你一半，等想讲时再一起打开',proof:'原始值班页被封进蓝铃桥灯盒，澜交还复制件并自请停任夜班值桥长。盒盖写着：“四十秒已经过去，桥会继续等人。”',reply:'你把值班页折好，放进桥灯盒。澜在封口写下日期，又把一把钥匙递给你。\n\n“先不交给别人，可以。”她说，“但从今天起，钥匙不能只有我一个人拿。你得知道，那四十秒不是你的罪，也不是我的债。”\n\n你们一起把盒盖上锁。桥下白铃响了一声，很短，像有人终于松了口气。',after:'桥灯盒挂在灯柱内侧，旁边留了一行小字：“等小风准备好，再一起打开。”',echo:'那四十秒不是你的罪，也不是我的债。'}
      ]},
     {name:'霞树花园',x:22,z:87,y:6,r:18,c:0xc1da72,ink:0xd95775,
-     speaker:'绯栀',role:'航校陈列室管理员',
-      caseNo:'退信 03',caseTitle:'英雄牌背后，有七秒哭泣',evidence:'绯栀删掉青岚害怕的七秒，也替一个幸存孩子剪短过哭声。她想保住英雄课，却让孩子们以为害怕是一种错误。',
-     arrival:'钟声没有响，花瓣先落在陈列室的台阶上。英雄牌背面朝墙，螺丝刀搁在名单边。',
-     hook:'霞树花园的钟绳在风里轻响。陈列室的英雄牌背面，藏着一段被剪掉的七秒。',
+     speaker:'绯栀',role:'霞树航校陈列室管理员',
+     caseNo:'退信 03',caseTitle:'英雄牌背后的七秒静音',evidence:'退信里夹着第三片纸角，落着“把”字。英雄录音从 05:12 跳到 05:19，绯栀承认：“缺的七秒是我剪掉的。”',
+     arrival:'陈列室的钟没有响。英雄牌背朝外，地上散着几页写满“英雄不会害怕”的演讲卡。',
      note:'致绯栀：\n别把我钉在墙上。教他们怎样回来，不是怎样漂亮地坠毁。',
-      story:'陈列室只剩半盏灯。绯栀把英雄牌翻过来，背面刻着她的名字。\n\n录音里，青岚的呼吸越来越急。她数到第七秒，才剪断泄压绳。\n\n“我删了这七秒。”绯栀说，“航校要撤掉幸存者课，我只好把她剪成一个不会怕的人。”\n\n门外，三个学生抱着演练记录。最矮的那个仰头问：“老师，害怕也能拉铃吗？”\n\n绯栀没有回答。她手里的螺丝刀停在“独自殉职”四个字下面。\n\n更旧的一页训练记录里，夹着那孩子的哭声申请。她曾求绯栀把录音剪短一点，因为全校都听见她在哭。',
-      prompt:'拆下“独自殉职”，每位学生都会知道英雄也怕，绯栀明早可能失去讲台；留住英雄牌，演练课还能继续，孩子却会相信害怕是一种错误。你要替他们拆掉一面漂亮的牌，还是把真相藏进每天都能打开的背面？',
+     hook:'霞树陈列室的英雄录音少了七秒。牌背刻着 05:12 到 05:19，绯栀把播放器按在暂停键上，却迟迟没松开。',
+     story:'绯栀把母带装回播放器。杂音里，青岚的呼吸越来越急。\n\n“小风，姐姐也怕……”她哭着说，“你别学我逞强。怕了就喊人，哭完也要好好回家。”\n\n七秒后，救生索松开，通话断在风声里。\n\n“航校说英雄不能哭，我把这七秒剪了。”绯栀看向门外。三个学生正抱着稿子等排练，最矮的那个把“我不怕”念了一遍又一遍，声音却抖得厉害。\n\n“他们不是不害怕，是学会了把害怕藏起来。”绯栀把螺丝刀放到你手边，“牌上写着‘独自殉职’。可那晚她不是一个人：桥上有澜，频道里有阿霁，岸边还有一直等她回来的我们。”',
+     prompt:'把七秒放给孩子们听，绯栀会承认剪辑，英雄牌也得拆下来重写；把母带藏进可开启的牌背，陈列室还能保住原来的故事，每个班却要等允许才敢听真相。你想让害怕被当场听见，还是把它放进一扇随时能打开的门？',
      choices:[
-         {id:'release',label:'拆掉“独自殉职”：把七秒的害怕也写上新牌',proof:'旧英雄牌被取下。新牌写清小风拉铃、澜关桥，也写清青岚害怕了七秒才剪断泄压绳；绯栀在说明下方签下自己的名字。',reply:'你踩上梯子，把“独自殉职”四个字一颗颗拧下来。背板翻向学生时，绯栀没有躲。\n\n她亲口念出旧说明，也念出自己删掉的七秒：小风拉铃，澜关桥；青岚害怕得发抖，还是把泄压绳剪断了。\n\n最矮的学生问：“那害怕也能拉铃吗？”你说能。没有掌声，三个孩子却同时把手放上钟绳。',after:'演练铃再次响起，三个学生一起扶住钟绳。绯栀站在门边，手里没有螺丝刀，只有一张准备明早交出的停职说明。',echo:'害怕也能拉铃。只是别让害怕替你做决定。'},
-        {id:'keep',label:'留住英雄牌：在背面装一扇每班都能打开的小门',proof:'英雄牌暂时保留，背面却换成可开启的柜门，里面放着完整录音、三个人各自做过的事，以及绯栀的签名。',reply:'你把红线重新系回钟绳，又给相框装上铰链。正面仍是英雄，背面却不再只有一句漂亮的话。\n\n里面放着完整的一分钟：小风拉铃，澜关桥，青岚害怕了七秒；也放着那三个孩子自己的哭声申请。\n\n你把钥匙交给最矮的学生。她手抖着读完每一行，绯栀站在旁边，没有催，也没有替她答。',after:'第二天演练前，最矮的学生先打开柜门，再拉响钟绳。绯栀在记录表上签了名，把自己的停职风险也写进备注。',echo:'先打开背面，再决定要不要相信正面。'}
+        {id:'release',label:'把七秒放给孩子们听：拆掉“独自殉职”，让英雄也会哭',proof:'旧英雄牌被取下。完整录音在航校播放，绯栀承认剪去七秒并交还讲解稿；新牌写着：“她也害怕。怕过之后，仍然把救生索垂到了桥边。”',reply:'你按下播放键。青岚的哭声从旧喇叭里漏出来，排练厅一下安静得只剩呼吸。\n\n“老师，英雄也会哭吗？”最矮的学生问。\n\n绯栀摘下胸前的讲解员牌：“会。她怕得发抖，还是把救生索垂到了桥边。是我以前没敢告诉你们。”\n\n你踩上梯子，把“独自殉职”四个字一颗颗拧下来。孩子们没有鼓掌，只是把手里的“英雄不会害怕”一张张翻到背面，重新写。',after:'新英雄牌旁多了一排小卡片，最上面那张写着：“害怕也能救人。哭完，再做决定。”',echo:'害怕不是错。哭完，也可以把手伸向别人。'},
+        {id:'keep',label:'把完整录音装进英雄牌背面：给绯栀和学生各留一把钥匙',proof:'英雄牌正面暂时保留，背面改成带铰链的小柜，里面放着完整七秒录音、剪辑说明和绯栀的签名。',reply:'你没有拆牌，只在背面装了一扇小门。里面放着完整母带，还有绯栀亲笔写的说明：“这七秒是我剪掉的，不是青岚没有哭。”\n\n钥匙有两把，一把留在陈列室，一把交给学生轮值。\n\n最矮的学生接过钥匙，没有立刻打开。她先把它挂到钟绳旁，抬头问：“等我们准备好，可以自己听吗？”绯栀点了点头。',after:'第二天排练前，孩子先打开了牌背。她听完七秒，呼出一口气，再拉动钟绳。',echo:'先听完那七秒，再决定要不要相信一面牌。'}
      ]},
     {name:'星帆灯塔',x:-93,z:16,y:18,r:15,c:0x8cccb4,ink:0x545db3,
-     speaker:'阿霁',role:'白鹭号幸存者 · 夜班分拣员',
-      caseNo:'退信 04',caseTitle:'明天不是答案，是迟到的回信',evidence:'阿霁扣下青岚的预警，又把四封假信一次次盖成“明天”。她怕大家知道真相后，不再需要自己。',
-     arrival:'潮声退到岛下，灯塔的灯一格一格亮起。四封退信被同一块石头压着，谁也没有先拆。',
-      hook:'最后一枚邮戳停在“明天”。阿霁在灯塔上等你，脚边放着四封还没寄出的信。',
-      note:'青岚没有寄出的那张纸上写着：\n我怕被你们忘记。可爱不该靠害怕留住。',
-      story:'星帆灯塔上，四张退信压在同一盏灯下。每张背面的邮戳都停在明天零点。\n\n阿霁把改戳器放到桌边：“信是我扣下的，邮戳也是我改的。”\n\n她没有躲你的目光：“小风，你写信的时候总署青岚。只要她还在说‘明天见’，我们五个就还能假装今晚不会散。”\n\n“我也一样。青岚的桥门预警最早寄到我手里。我拖了一夜，又拖了一夜。不是没看见，是怕你们知道以后，就不再需要我这个‘没事的孩子’。”\n\n她从信封里抽出一张发白的纸，是青岚没有寄出的最后一页：“我怕被你们忘记。可爱不该靠害怕留住。”\n\n阿霁把改戳器推到你面前：“天亮以前，我们得决定，还要不要继续借她的名字说晚安。”',
-      prompt:'取消明天的邮戳，每个人可以自己决定何时把真话交出去，但五个人也可能就此走散；把四封退信和青岚的预警挂上灯门，所有人都得在明早前认出自己做过什么。你要让秘密慢慢开口，还是让风把第一句话立刻带走？',
+     speaker:'阿霁',role:'白鹭号幸存者 · 星帆灯塔夜班分拣员',
+     caseNo:'退信 04',caseTitle:'停在零点的最后一页',evidence:'最后一片残页落着“明天……”。钟座下压着青岚没寄出的最后一页：“别把明天过成我的回信。”',
+     arrival:'潮声退到岛下，灯塔一格一格亮起来。四只退信的原件摊在灯下，拼起来正好缺最后一行。',
+     note:'致阿霁：\n如果最后一页到了你手里，别急着替我寄出。',
+     hook:'星帆灯塔的邮戳钟停在零点。阿霁脚边放着最后一片残页，和你一路收好的三片，正好拼成完整的一页。',
+     story:'四片残页终于拼在一起：“小风，别把明天过成我的回信。想我时，就替自己活出一个值得寄回来的今天。”\n\n阿霁把手指压在落款上，没有抬头：“七年前，我在星帆灯塔守夜班收音机。青岚在频道里喊了三遍‘蓝铃桥灯’。前两声我都听见了，手却像被钉住；第三声按下转发键时，澜已经把你从桥栏边拉开，青岚也已经掉头飞回桥上。”\n\n“后来，麦穗、澜和绯栀把最近一封写着自己名字的信转回灯塔；第四封本来寄给我。四封信落款都是青岚，我一眼就认出是你的字。可我不敢把青岚留下的最后一页完整交出去：你一旦读完，就再也不会来灯塔了。所以我把它撕成四片，夹进四封退信，让每一片先替我把你带到这里。”\n\n她推开邮戳钟：“我让钟停在零点，每天都能躲回那晚。可青岚最后写的是‘明天’，不是让我们把今晚过一辈子。”',
+     prompt:'潮水快涨上灯塔了。把最后一页留在五个人手里，今晚谁也不用向整座群岛交代，天亮后再各自把藏起的话告诉该听的人；把最后一页挂上归风灯，值班页、七秒录音、迟接的广播和七年的假信都会一起见光，阿霁也要当众说出那晚的失职。你想先让五个人接住这句告别，还是让整座群岛一起听见？',
      choices:[
-        {id:'survive',label:'取消明天的邮戳：四封信各自收好，今晚先坐齐五把椅子',proof:'四封退信停在今夜，不再自动寄往明天。青岚的预警和未寄出的纸页装进四只纸袋，开启的日期由每个收信人自己写。',reply:'你在四张退信上划掉明天的邮戳，又留下“今夜已收”四个字。磁带、预警和那张没有寄出的纸页，被装进四只一样的牛皮纸袋。\n\n麦穗先敲了一下饭盒盖：“面坨了，吃不吃随你。”澜关掉半盏桥灯，绯栀搬来最后两把椅子。\n\n阿霁在每只纸袋上写下同一个字：“等。”不是逃避，是第一次把开口的时刻留给每个人自己。',after:'第二天，四只纸袋被放在总站的同一张桌上。封口朝向各不相同，袋口却都写着收信人的真名。',echo:'明天不是用来逃的。只是这一次，我们自己决定何时开口。'},
-        {id:'shared',label:'把预警和四封退信挂上灯门：今晚就让青岚说一次真话',proof:'四封退信、青岚提前留下的桥门预警和最后那张纸页一起挂上归风灯。每一页都留着“本人可以更正”的空白，谁都不被写成完美的人。',reply:'你没有把任何人的名字写死。四张退信挂上灯门，预警和录音编号排在下面；最上方，是青岚那句“我怕被你们忘记”。\n\n麦穗写下自己的名字，澜只写工号，绯栀先签职称，阿霁把夜班钥匙挂在签名下面。\n\n“原来她也会怕。”阿霁说。\n\n“会。”你把笔递给她，“所以她没有替我们写完。”',after:'天亮时，蓝铃桥停运一天，航校把公开的记录印进每间教室。有人骂得很重，也有人只在退信下面写了一句：“我听见了。”',echo:'原来她也会怕。所以她没有替我们写完。'}
+        {id:'survive',label:'让最后一页留在五个人手里：先坐到天亮，再各自决定如何开口',proof:'四片残页和青岚的最后一页收进同一只木盒，盒盖由五个人分别签名。邮戳钟重新走动，零点从此只代表新的一天。',reply:'你把最后一页折好，放进阿霁的木盒。麦穗把面锅搁到灯脚，澜关掉桥灯记录，绯栀取出那盘母带。五个人围着灯坐下，谁也没有急着说话。\n\n“明天再说给别人听。”阿霁把邮戳钟往前拨了一格，“今晚先让我们自己知道。”\n\n钟摆晃了一下，过了零点。海面上再没有谁需要假装时间停着。',after:'第二天，木盒被放回总站柜台，盒盖上有五个人的名字，却没有上锁。',echo:'今晚先让我们自己知道。明天再决定怎么说。'},
+        {id:'shared',label:'把最后一页挂上归风灯：让整座群岛一起读完她的告别',proof:'五个人把最后一页、原始值班页、完整录音和阿霁的广播值班记录并排挂上归风灯，每一页下方都留着“本人可以更正”的空白。',reply:'你把最后一页展开，挂到归风灯下。风把纸吹得笔直，岛上的人第一次看清青岚最后写了什么。\n\n阿霁站到灯下，亲口读完自己那晚迟接的三声呼叫。她没有请求原谅，只把夜班钥匙放到木桌上。\n\n麦穗、澜、绯栀也各自签下自己的名字。轮到你时，你在青岚的落款下面添了一行：“我是小风。我会替自己写回信。”',after:'天亮以前，归风灯第一次亮出“今日”邮戳。总站收到的第一封信没有寄给谁，只写着：“我也听见了。”',echo:'我是小风。我会替自己写回信。'}
      ]}
 ];
 const set=(parent,obj,x=0,y=0,z=0)=>{parent.add(obj);obj.position.set(x,y,z);return obj};
@@ -3679,33 +3679,36 @@ function portraitHairSurface(path,width,normal,rows=13,cols=5){
   return [x,V().crossVectors(x,axis).normalize()];
  });
   return portraitSurface(cols,rows,(u,v,i,j)=>{
-    const [x,z]=frames[j],taper=.20+.80*(1-Math.pow(v,2.5)),w=width*(.82+.18*Math.sin(Math.PI*v))*taper,s=2*u-1;
-  const p=points[j].clone().addScaledVector(x,s*w).addScaledVector(z,(1-s*s)*w*.52);
-  return [p.x,p.y,p.z,u,1-v];
+    const [x,z]=frames[j],taper=.06+.94*Math.pow(1-v,.82),w=width*(.82+.18*Math.sin(Math.PI*v))*taper,s=2*u-1;
+   const p=points[j].clone().addScaledVector(x,s*w).addScaledVector(z,(1-s*s)*w*.30);
+   return [p.x,p.y<0?p.y*.82:p.y,p.z,u,1-v];
  });
 }
 function portraitHairMap(){
  const canvas=document.createElement('canvas');canvas.width=192;canvas.height=512;
  const c=canvas.getContext('2d');
  const shade=c.createLinearGradient(0,0,0,512);
- [0,.2,.34,.52,.74,1].forEach((t,i)=>shade.addColorStop(t,['#111a2e','#3e6178','#1c3048','#0a1328','#4a6b82','#18233b'][i]));
+  [0,.2,.38,.56,.78,1].forEach((t,i)=>shade.addColorStop(t,['#4a2b28','#684035','#5a372f','#402526','#704637','#4a2b28'][i]));
  c.fillStyle=shade;c.fillRect(0,0,192,512);
  for(let i=0;i<192;i++){
   const k=Math.sin(i*.73)+Math.sin(i*2.31)*.6+Math.cos(i*.19)*.4;
-  c.fillStyle=k<0?`rgba(20,7,24,${Math.min(.16,-k*.065)})`:`rgba(255,207,178,${Math.min(.11,k*.045)})`;
+   c.fillStyle=k<0?`rgba(24,12,14,${Math.min(.08,-k*.035)})`:`rgba(255,205,174,${Math.min(.065,k*.03)})`;
   c.fillRect(i,0,1.2,512);
  }
+ const sheen=c.createLinearGradient(0,0,0,512);
+ sheen.addColorStop(.34,'rgba(255,210,174,0)');sheen.addColorStop(.48,'rgba(255,210,174,.11)');sheen.addColorStop(.62,'rgba(255,210,174,0)');
+ c.fillStyle=sheen;c.fillRect(0,0,192,512);
  const rim=c.createLinearGradient(0,0,192,0);
- rim.addColorStop(0,'#16091485');rim.addColorStop(.42,'#250b1800');rim.addColorStop(1,'#16091488');
+   rim.addColorStop(0,'#18090d42');rim.addColorStop(.42,'#2b111b00');rim.addColorStop(1,'#18090d46');
  c.fillStyle=rim;c.fillRect(0,0,192,512);
  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.needsUpdate=true;return texture;
 }
 function addPortraitHead(parent){
-   const head=group(parent,0,.676,0);head.scale.set(.00130,.00129,.00135);
+    const head=group(parent,0,.664,0);head.scale.set(.00158,.00156,.00162);
  head.userData.blink={value:1};
  const atlas=new T.TextureLoader().load(WINDPOST_FACE_ATLAS);
  atlas.colorSpace=T.SRGBColorSpace;atlas.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-    const faceMat=new T.MeshLambertMaterial({map:atlas,color:0xfff7ef,emissive:0x4a2524,emissiveIntensity:.065,side:T.DoubleSide});
+     const faceMat=new T.MeshLambertMaterial({map:atlas,color:0xfff8f1,emissive:0x4a2524,emissiveIntensity:.036,side:T.DoubleSide});
  faceMat.onBeforeCompile=shader=>{
   shader.uniforms.eyeOpen=head.userData.blink;
   shader.fragmentShader='uniform float eyeOpen;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
@@ -3722,11 +3725,11 @@ function addPortraitHead(parent){
    diffuseColor.rgb=mix(diffuseColor.rgb,makeup,eye*max(lid,lash));
    float edgeShade=smoothstep(265.0,445.0,abs(pixel.x-mid));
    float blush=exp(-px*px*1.75-pow(abs(py-1.43),2.)*1.56);
-   float shadow=1.-smoothstep(88.,305.,pixel.y-.2*abs(pixel.x-mid));
-   diffuseColor.rgb*=mix(vec3(1.03,1.04,1.035),vec3(.9,.69,.72),max(shadow,.68*edgeShade));
+    float shadow=1.-smoothstep(88.,305.,pixel.y-.2*abs(pixel.x-mid));
+    diffuseColor.rgb*=mix(vec3(1.018,1.015,1.01),vec3(.955,.875,.87),max(shadow*.76,.34*edgeShade));
    diffuseColor.rgb.gb*=1.0-blush*.07;
    float jaw=smoothstep(749.,878.,pixel.y);
-   diffuseColor.rgb*=mix(vec3(1.),vec3(.9,.73,.73),jaw*.48);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.965,.865,.845),jaw*.18);
   `);
  };
   // A shorter, narrower cranium and a soft tapered jaw read as a mobile anime
@@ -3744,64 +3747,59 @@ function addPortraitHead(parent){
  const backs=new T.CatmullRomCurve3(shape.map(([, , ,b])=>V(0,b,0)),false,'catmullrom').getPoints(rows);
  const levels=new T.CatmullRomCurve3(shape.map(([y])=>V(0,y,0)),false,'catmullrom').getPoints(rows);
  const headGeo=portraitSurface(72,rows,(u,v,i,j)=>{
-  const a=(u-.5)*Math.PI*2,c=Math.cos(a),y=levels[j].y,width=widths[j].y;
+   const a=(u-.5)*Math.PI*2,c=Math.cos(a),y=levels[j].y,faceY=y<0?y*.68:y,width=widths[j].y;
   const x=Math.sin(a)*width,back=backs[j].y,front=fronts[j].y;
   let z=c>0?lerp(back,front,(1+Math.pow(c,.64))*.5):lerp(back,front,(1+c)*.5);
    const bell=q=>Math.exp(-q*q),cheek=Math.abs(x)-27;
    if(c>0){z+=3.2*bell(x/8)*bell((y+22)/24)+5.4*bell(x/7)*bell((y+34)/8);z+=1.2*bell(x/18)*bell((y+50)/8)+1.8*bell(cheek/18)*bell((y+24)/12);z-=1.5*bell(cheek/19)*bell(y/15);z-=2.1*bell(x/32)*bell((y+48)/16)}
-   const sx=clamp(x*6.2,-434,434),sy=c<=0?4:clamp(431-y*5.78,4,876);
-   return [x,y,z,(1331+sx)/1774,1-sy/887];
+    const sx=clamp(x*6.2,-434,434),sy=c<=0?4:clamp(431-y*5.78,4,876);
+    return [x,faceY,z,(444+sx)/1774,1-sy/887];
  });
   const faceArt=piece(head,headGeo,faceMat,0,0,0);faceArt.renderOrder=3;
    const locks=[],lightLocks=[],rearLocks=[];
-   // Fit the rear hair directly around the same head profile and leave only
-   // a face opening. This removes every scalp gap in profile and three-quarter views.
-   rearLocks.push(portraitSurface(84,rows,(u,v)=>{
-      const opening=.55+1.95*Math.pow(1-v,1.5),a=opening+u*(tau-opening*2);
-      const row=Math.min(rows,Math.max(0,Math.round(lerp(rows*.15,rows,v))));
-     const width=widths[row].y,back=backs[row].y,front=fronts[row].y,y=levels[row].y;
-     const c=Math.cos(a),baseZ=c>0?lerp(back,front,(1+Math.pow(c,.64))*.5):lerp(back,front,(1+c)*.5);
-      const puff=1+.01*Math.sin(u*23+v*11);
-      return [Math.sin(a)*(width+4)*puff,y+2,-16+(baseZ+16)*1.06-v*2,u,1-v];
+   // Sample the same cranium curves as the face. Every hair sheet is rooted on
+   // that surface so the fringe and beret no longer appear to float above it.
+   const sampleHead=y=>{
+     let j=1;while(j<rows&&levels[j].y<y)j++;
+     const a=Math.max(0,j-1),b=Math.min(rows,j),k=clamp((y-levels[a].y)/(levels[b].y-levels[a].y||1),0,1);
+     return {width:lerp(widths[a].y,widths[b].y,k),front:lerp(fronts[a].y,fronts[b].y,k),back:lerp(backs[a].y,backs[b].y,k)};
+   };
+   const hairPoint=(y,a,lift=2)=>{
+     const h=sampleHead(y),c=Math.cos(a),base=c>0?lerp(h.back,h.front,(1+Math.pow(c,.64))*.5):lerp(h.back,h.front,(1+c)*.5);
+     return [Math.sin(a)*(h.width+lift),y<0?y*.68:y,base+c*lift];
+   };
+   // One continuous bob shell follows the compressed jaw height instead of
+   // hanging below the chin, removing the thick helmet-like side slabs.
+   rearLocks.push(portraitSurface(88,48,(u,v)=>{
+     const opening=.25+1.08*Math.pow(1-v,.30),a=opening+u*(tau-opening*2),y=lerp(-55,105,Math.pow(v,.94));
+     const h=sampleHead(y),c=Math.cos(a),base=c>0?lerp(h.back,h.front,(1+Math.pow(c,.64))*.5):lerp(h.back,h.front,(1+c)*.5);
+     const lift=1.9+.38*Math.sin(u*21+v*10);
+     return [Math.sin(a)*(h.width+lift),y<0?y*.68:y,base+c*lift,u,1-v];
+   }));
+   // A side-swept fringe grows forward from the crown as one continuous sheet.
+   // Low overlapping waves keep its hem soft without producing radial spikes.
+   locks.push(portraitSurface(72,30,(u,v)=>{
+     const s=u*2-1,a=s*(1.30-.09*v);
+     const top=105-2.5*s*s;
+     const wave1=Math.pow(.5+.5*Math.cos(s*Math.PI*1.9+1.10),1.5);
+     const wave2=Math.pow(.5+.5*Math.cos(s*Math.PI*4.2+.35),2);
+     const bottom=64+5.2*s*s+6.2*s-5.4*wave1-1.7*wave2;
+     const y=lerp(top,bottom,v);
+     const lift=2.15+1.3*v*v+.32*Math.sin(s*8.5+v*3.2);
+     const p=hairPoint(y,a,lift);
+     return [p[0],p[1],p[2],u,1-v];
    }));
    for(const s of [-1,1]){
-     // Two broad face-framing locks replace the old stack of narrow blades.
-     locks.push(portraitHairSurface([
-       [s*20,119,52],[s*39,111,66],[s*57,95,69],[s*66,72,58],
-       [s*66,45,46],[s*62,12,38],[s*56,-29,34],[s*51,-61,33]
-     ],12.2,V(s*.48,.30,1),34,8));
-     locks.push(portraitHairSurface([
-       [s*4,124,33],[s*29,121,49],[s*53,109,55],[s*69,87,46],
-       [s*73,57,34],[s*70,21,28],[s*64,-31,28]
-     ],8.2,V(s*.50,.26,1),32,7));
-     lightLocks.push(portraitHairSurface([
-       [s*27,112,57],[s*43,99,64],[s*55,79,58],[s*58,52,48],[s*53,22,39]
-     ],2.35,V(s*.54,.18,1),22,4));
+     // Face-framing locks sit over the cheeks and taper before the jaw.
+     const ys=[91,76,58,39,20,2,-17],angles=[.78,.88,.98,1.06,1.12,1.16,1.18];
+     const path=ys.map((y,j)=>hairPoint(y,s*angles[j],3.15+.35*Math.sin(j*.9)));
+     locks.push(portraitHairSurface(path,4.7,V(s*.38,.16,1),30,8));
+     const glow=ys.slice(0,6).map((y,j)=>hairPoint(y-1,s*(angles[j]+.025),4.15));
+     lightLocks.push(portraitHairSurface(glow,.62,V(s*.40,.16,1),22,3));
    }
-   // Seven lighter, side-swept locks taper to soft points at the brow. The
-   // overlapping roots keep the crown full while the face stays open and bright.
-   const fringe=[
-     [[-4,124,47],[-24,119,62],[-48,101,69],[-61,76,60],[-67,48,48],[-63,28,40],12.7],
-     [[-3,126,51],[-17,118,68],[-37,99,77],[-49,73,72],[-50,46,63],[-43,29,54],10.7],
-     [[-1,127,55],[-10,118,73],[-25,96,81],[-31,68,75],[-29,43,65],[-20,27,56],10.1],
-     [[0,128,59],[-4,118,77],[-7,95,84],[-3,67,81],[6,41,71],[15,26,62],10.7],
-     [[2,128,54],[13,118,74],[27,96,80],[34,68,73],[34,43,64],[26,27,55],10.3],
-     [[4,125,48],[23,115,66],[46,95,72],[60,69,62],[67,43,49],[65,27,39],11.5],
-     [[10,126,58],[26,111,72],[42,89,73],[50,62,65],[51,40,57],[47,29,50],8.3]
-   ];
-   fringe.forEach(strand=>{
-     const width=strand[strand.length-1],path=strand.slice(0,-1);
-     locks.push(portraitHairSurface(path,width,V(.14,.32,1),34,11));
-   });
-   locks.push(portraitHairSurface([
-     [14,126,59],[3,118,75],[-12,98,84],[-27,74,79],[-37,51,68],[-40,36,59]
-   ],8.8,V(-.16,.34,1),34,10));
-   lightLocks.push(portraitHairSurface([[-10,122,68],[-24,107,78],[-36,85,76],[-39,62,68],[-34,43,58]],1.95,V(.14,.36,1),26,4));
-   lightLocks.push(portraitHairSurface([[10,123,70],[25,107,78],[37,84,71],[39,60,63],[34,40,54]],1.85,V(.14,.36,1),26,4));
-   lightLocks.push(portraitHairSurface([[-42,107,72],[-54,86,68],[-59,60,58],[-57,40,49]],1.25,V(.2,.32,1),22,3));
  const hairMap=portraitHairMap();
-   const hairMat=new T.MeshPhongMaterial({map:hairMap,color:0xffffff,specular:0x668da4,shininess:28,emissive:0x0b1428,emissiveIntensity:.14,side:T.DoubleSide});
-   const hairLightMat=new T.MeshPhongMaterial({map:hairMap,color:0xa8c7d8,specular:0xc6e5ed,shininess:40,emissive:0x13243c,emissiveIntensity:.12,side:T.DoubleSide});
+     const hairMat=new T.MeshPhongMaterial({map:hairMap,color:0xffffff,specular:0x60433b,shininess:16,emissive:0x201214,emissiveIntensity:.16,side:T.DoubleSide});
+      const hairLightMat=new T.MeshPhongMaterial({map:hairMap,color:0xc59080,specular:0xe0ad98,shininess:20,emissive:0x281719,emissiveIntensity:.1,side:T.DoubleSide});
   const rearHair=piece(head,mergePortraitSurfaces(rearLocks),hairMat,0,0,0);rearHair.name='rear-hair';
   piece(head,mergePortraitSurfaces(locks),hairMat,0,0,0).name='hair-locks';
  piece(head,mergePortraitSurfaces(lightLocks),hairLightMat,0,0,0);
@@ -3817,42 +3815,42 @@ function addPortraitHead(parent){
         sball(beret,red,0,153,-10,20,3.4,16);
         sball(beret,gold,31,130,37,3.2,3.2,1.7);
         for(let k=0;k<3;k++)facet(beret,gold,35+k*4.8,128+k*1.5,39,1.7,4.8,1.2).rotation.z=-.45;
-      beret.position.set(-3,1,2);beret.rotation.z=-.19;beret.rotation.x=.08;
+      beret.position.set(-4,-21.5,1.5);beret.rotation.z=-.17;beret.rotation.x=.07;
  head.rotation.y=Math.PI;
  return {head,faceArt};
 }
-const pilot=group(scene),torso=group(pilot,0,1.04,0),uniform=group(torso);uniform.scale.set(1.035,.995,1.015);
+const pilot=group(scene),torso=group(pilot,0,1.04,0),uniform=group(torso);uniform.scale.set(1.015,.995,1.01);
 const blush=0xff9f96,leather=0x8a4d3f,skin=0xf0c2b1,skinShade=0xdc9b91,hair=0x58323d,hairLight=0xa96169,iris=0x3ea6ad,lashes=0x4d2939;
-  // A soft seven-head mobile silhouette with a readable waist, shoulders and
+  // A soft six-and-a-half-head mobile silhouette with a readable waist, shoulders and
   // boots. The coat stays fitted instead of swallowing the legs.
-  sball(torso,skinShade,0,.585,.012,.047,.083,.045);
-  sball(torso,skin,0,.548,-.004,.054,.088,.052);
- cone(uniform,white,0,.493,0,.071,.094,.092,28).scale.z=.82;
+  sball(torso,skinShade,0,.556,.01,.031,.046,.032);
+  sball(torso,skin,0,.55,-.002,.036,.052,.037);
+  cone(uniform,white,0,.505,0,.065,.084,.071,28).scale.z*=.72;
  loft(uniform,white,[
-  {y:.478,rx:.104,rz:.073},{y:.41,rx:.126,rz:.082},{y:.24,rx:.105,rz:.074},{y:.07,rx:.115,rz:.08}
+   {y:.486,rx:.093,rz:.068},{y:.41,rx:.111,rz:.077},{y:.24,rx:.096,rz:.07},{y:.07,rx:.106,rz:.075}
  ],32);
  loft(uniform,blue,[
-   {y:.482,rx:.128,rz:.086},{y:.43,rx:.159,rz:.104},{y:.35,rx:.149,rz:.101},
-  {y:.22,rx:.124,rz:.088},{y:.08,rx:.125,rz:.087},{y:.035,rx:.134,rz:.09}
+     {y:.488,rx:.108,rz:.076},{y:.425,rx:.126,rz:.09},{y:.34,rx:.121,rz:.087},
+   {y:.22,rx:.11,rz:.081},{y:.08,rx:.112,rz:.082},{y:.035,rx:.12,rz:.085}
  ],32);
-  sball(uniform,blue,0,.402,0,.157,.069,.105);
+    sball(uniform,blue,0,.398,0,.128,.046,.089);
  // The cream inset opens at the collar like a sailor blouse rather than a rectangular bib.
  triangle(uniform,white,[-.064,.466,-.1],[0,.35,-.113],[.064,.466,-.1]);
  triangle(uniform,white,[-.055,.35,-.108],[0,.105,-.091],[.055,.35,-.108]);
  for(const s of [-1,1])triangle(uniform,gold,[-.007,.365,-.116],[0,.102,-.096],[.007,.365,-.116]);
  for(const h of [.285,.215,.145])ball(uniform,gold,0,h,-.098,.018,.018,.01);
  // Narrow scarf and short tails keep the neckline readable on a 390px screen.
- cone(uniform,red,0,.465,-.005,.082,.098,.045,24).scale.z=.9;
- sball(uniform,red,0,.445,-.09,.033,.031,.023);
- facet(uniform,red,-.026,.375,-.112,.035,.09,.017).rotation.z=.58;
- facet(uniform,red,.029,.376,-.113,.03,.082,.017).rotation.z=-.62;
- box(uniform,gold,0,.414,-.116,.031,.032,.014).rotation.z=.76;
- loft(uniform,gold,[{y:.07,rx:.135,rz:.09},{y:.025,rx:.143,rz:.094}],32);
+  cone(uniform,red,0,.465,-.005,.079,.094,.043,24).scale.z*=.73;
+  sball(uniform,red,0,.445,-.082,.028,.027,.02);
+  facet(uniform,red,-.024,.381,-.106,.031,.078,.015).rotation.z=.56;
+  facet(uniform,red,.026,.382,-.107,.028,.072,.015).rotation.z=-.6;
+  box(uniform,gold,0,.414,-.111,.028,.029,.013).rotation.z=.76;
+  loft(uniform,gold,[{y:.07,rx:.124,rz:.086},{y:.025,rx:.132,rz:.09}],32);
   loft(uniform,navy,[
-   {y:.026,rx:.142,rz:.094},{y:-.075,rx:.162,rz:.104},
-   {y:-.245,rx:.198,rz:.121},{y:-.282,rx:.208,rz:.128}
+    {y:.026,rx:.13,rz:.09},{y:-.075,rx:.147,rz:.099},
+    {y:-.245,rx:.176,rz:.11},{y:-.282,rx:.185,rz:.116}
  ],36);
-  loft(uniform,gold,[{y:-.276,rx:.205,rz:.126},{y:-.294,rx:.211,rz:.13}],36);
+   loft(uniform,gold,[{y:-.276,rx:.182,rz:.114},{y:-.294,rx:.188,rz:.118}],36);
  for(const s of [-1,1]){
   box(uniform,gold,s*.108,.34,-.062,.014,.19,.045).rotation.z=s*.16;
   rod(uniform,gold,[s*.123,.035,-.088],[s*.19,-.268,-.108],.009);
@@ -3881,43 +3879,43 @@ const wingMats=new Map(),wingMat=c=>{
  return wingMats.get(c);
 };
 for(const s of [-1,1]){
-   const arm=group(torso,s*.163,.385,0);
-    sball(arm,blue,0,.006,0,.069,.064,.063);
+    const arm=group(torso,s*.129,.374,0);
+     sball(arm,blue,0,.001,0,.042,.043,.044);
    loft(arm,blue,[
-    {y:.022,rx:.050,rz:.052},{y:-.035,rx:.060,rz:.060},
-    {y:-.115,rx:.055,rz:.055},{y:-.204,rx:.047,rz:.049},{y:-.238,rx:.044,rz:.046}
+     {y:.02,rx:.04,rz:.044},{y:-.035,rx:.051,rz:.053},
+     {y:-.115,rx:.047,rz:.05},{y:-.204,rx:.041,rz:.044},{y:-.238,rx:.039,rz:.041}
    ],20);
-   loft(arm,gold,[{y:-.222,rx:.043,rz:.045},{y:-.238,rx:.044,rz:.046}],20);
+   loft(arm,gold,[{y:-.222,rx:.038,rz:.04},{y:-.238,rx:.039,rz:.041}],20);
   bakeSmooth(arm);
   const forearm=group(arm,0,-.236,0);
-   sball(forearm,blue,0,.002,0,.049,.050,.049);
+   sball(forearm,blue,0,.002,0,.046,.047,.046);
    loft(forearm,blue,[
-    {y:.005,rx:.044,rz:.047},{y:-.044,rx:.051,rz:.052},
-    {y:-.126,rx:.044,rz:.045},{y:-.195,rx:.039,rz:.042}
+     {y:.005,rx:.041,rz:.043},{y:-.044,rx:.047,rz:.049},
+     {y:-.126,rx:.041,rz:.043},{y:-.195,rx:.037,rz:.04}
    ],20);
-   loft(forearm,navy,[{y:-.182,rx:.040,rz:.043},{y:-.217,rx:.044,rz:.046}],20);
-   loft(forearm,gold,[{y:-.214,rx:.045,rz:.047},{y:-.228,rx:.044,rz:.046}],20);
-  sball(forearm,skin,0,-.258,-.006,.043,.057,.044);
+   loft(forearm,navy,[{y:-.182,rx:.038,rz:.041},{y:-.217,rx:.042,rz:.044}],20);
+   loft(forearm,gold,[{y:-.214,rx:.043,rz:.045},{y:-.228,rx:.042,rz:.044}],20);
+  sball(forearm,skin,0,-.258,-.006,.041,.054,.042);
   sball(forearm,skin,s*.025,-.267,-.017,.016,.034,.019).rotation.z=-s*.28;
   bakeSmooth(forearm);arms.push({root:arm,forearm});
 
     const thigh=group(torso,s*.094,-.325,0);
    loft(thigh,navy,[
-     {y:.004,rx:.069,rz:.072},{y:-.035,rx:.077,rz:.079},
-     {y:-.145,rx:.069,rz:.070},{y:-.258,rx:.060,rz:.061},{y:-.302,rx:.057,rz:.058}
+      {y:.004,rx:.066,rz:.069},{y:-.035,rx:.073,rz:.075},
+      {y:-.145,rx:.064,rz:.066},{y:-.258,rx:.055,rz:.057},{y:-.302,rx:.052,rz:.054}
    ],20);
-   loft(thigh,white,[{y:-.282,rx:.056,rz:.059},{y:-.318,rx:.059,rz:.061}],20);
+   loft(thigh,white,[{y:-.282,rx:.052,rz:.055},{y:-.318,rx:.055,rz:.057}],20);
   bakeSmooth(thigh);
   const ankle=group(thigh,0,-.311,0);
    loft(ankle,leather,[
-     {y:-.002,rx:.060,rz:.061},{y:-.045,rx:.070,rz:.071},
-     {y:-.135,rx:.064,rz:.066},{y:-.238,rx:.058,rz:.059},{y:-.278,rx:.064,rz:.067}
+     {y:-.002,rx:.055,rz:.058},{y:-.045,rx:.064,rz:.066},
+     {y:-.135,rx:.059,rz:.062},{y:-.238,rx:.054,rz:.056},{y:-.278,rx:.059,rz:.063}
    ],20);
-   loft(ankle,gold,[{y:.002,rx:.064,rz:.067},{y:-.036,rx:.068,rz:.071}],20);
-  box(ankle,gold,0,-.118,-.052,.088,.019,.019);
-   box(ankle,0x6f3b35,0,-.018,-.060,.078,.055,.024);
-   sball(ankle,leather,0,-.299,-.053,.068,.055,.114);
-   sball(ankle,0x56332f,0,-.335,-.065,.070,.020,.114);
+   loft(ankle,gold,[{y:.002,rx:.059,rz:.062},{y:-.036,rx:.063,rz:.066}],20);
+   box(ankle,gold,0,-.118,-.049,.078,.017,.017);
+    box(ankle,0x6f3b35,0,-.018,-.057,.071,.052,.022);
+    sball(ankle,leather,0,-.299,-.053,.064,.053,.11);
+    sball(ankle,0x56332f,0,-.335,-.065,.066,.019,.11);
   bakeSmooth(ankle);legs.push({thigh,ankle});
  const wing=group(torso,s*.225,.21,.19);
  const sail=group(wing);
@@ -4078,7 +4076,7 @@ function begin(restart=false){
   chime(.75);sdk?.lifecycle?.gameplayStart?.();
   if(!introSeen&&!got.size){
    introSeen=true;save();
-      panel('story','借她的名字说晚安','雨停以后，邮袋里多出四封信。每封都盖着明天零点，收件人却全是七年前那场事故里的幸存者。\n\n分拣员阿霁把信推到我面前：“你姐姐青岚的字，不是早就烧掉了吗？”\n\n我没有回答。七年来，我学她写“麦穗”，写“澜”，写“绯栀”，也替她给阿霁回信。我们靠这些信，把散掉的人一个个留到今天。\n\n最旧那封退信背面写着一行字：“别再借她的声音，替活人决定明天。”\n\n天亮前，把四封信送回四座岛。','', '先拆开最上面那封',false,{name:'阿霁',role:'蓝铃桥夜班分拣员 · 退信发起人',tag:'00:00',color:'#b75b3d',avatar:'霁'});
+       panel('story','退信里的最后一页','雨停以后，邮袋里多出四封退信。每封都盖着“明天 00:00”，里面夹着一片从同一张纸上撕下的残页。\n\n阿霁把信推到你面前：“四封都是我收回来的。青岚留下的最后一页，我撕成了四片。你替她写了七年信，这一次，得由你亲手送回去。”\n\n七年前，十二岁的你在蓝铃桥上喊了一声“别走”。青岚回头救了你，再没有回来。\n\n澜改了桥灯记录。绯栀剪掉七秒哭声。麦穗把七年的草稿压在面粉罐下。你学着姐姐的字，替她把“明天见”写给每一个人。\n\n四封退信里，装着四个人藏了七年的话。天亮前，把它们送回四座岛，带回四片残页，拼出青岚没寄出的最后一页。','', '先拆开最上面那封',false,{name:'阿霁',role:'星帆灯塔夜班分拣员 · 退信发起人',tag:'00:00',color:'#b75b3d',avatar:'霁'});
   }else{
    hint(done?'自由巡游 · 打开地图可切换晚霞':got.size===4?'回风邮总站，回应归风灯':v?'进度已恢复 · 点左上角切换航线':'点右下角起飞 · 左手掌舵 · 拖动转向',6);
    save();
@@ -4122,10 +4120,10 @@ function routeEchoes(){
  return [1,2,3,4].map(j=>{const i=islands[j],c=letterReply(j);return c?`${i.speaker}：「${c.echo}」`:''}).filter(Boolean);
 }
 function routeReflection(){
- const spoken=[1,2,3].filter(j=>['admit','publish','release'].includes(replies[j])).length;
-  if(spoken===3)return '麦穗卸下停业牌，澜交出纸带，绯栀让英雄牌露出背面。青岚的话终于不再只剩一种声音。';
-  if(spoken===0)return '你把开口的时刻还给每个人。沉默不再等于埋葬，但每个名字都要自己走出来。';
-  return '有人把真话交给了今天，有人把它留到明天。你没有替他们选同一种勇气，只把署名的位置还给了他们。';
+  const spoken=[1,2,3,4].filter(j=>['admit','publish','release','shared'].includes(replies[j])).length;
+   if(spoken===4)return '四张纸都在风里见了光。麦穗贴出草稿，澜交还值班页，绯栀让英雄哭出声，阿霁把迟接的三声呼叫说给全岛听。';
+   if(spoken===0)return '四段旧事暂时回到各自手里。但开口的日期第一次由他们自己写下，不再需要任何一枚“明天”邮戳。';
+   return `四段旧事里，有 ${spoken} 段已经见光，另外 ${4-spoken} 段留给当事人自己保管。五个人没有选同一种勇气，但从今夜起，每一页都只署自己的名字。`;
 }
 function caseLedger(){
  return [1,2,3,4].map(j=>{
@@ -4135,8 +4133,8 @@ function caseLedger(){
 }
 function journal(){
   const echoes=islands.map((i,j)=>{if(!j||!got.has(j))return'';const c=letterReply(j);return`${i.caseNo} · ${i.caseTitle}\n${i.evidence}\n${c?c.proof:'这封信还在等你回答。'}\n「${c?c.echo:'银信还在等你回答。'}」`}).filter(Boolean);
-  const finish=done?`\n\n尾声：${ending==='live'?'小风把自己的名字写回落款，取消“明天”邮戳，每个人自己决定何时公开真话。':'青岚未寄出的那一页被五个人一起听见，每个人都只签自己的那一页。'}`:'';
-  panel('story','退回的信与沿途回声',`那些信一直假装来自青岚。走到这里，你听见的却是五个活着的人各自没有说完的话。每一次回应，都在决定谁先用自己的名字开口。\n\n${echoes.join('\n\n')||'旧邮包安静地靠在窗边。四封信还在等你回答。'}${finish}`,[['打开航线图',chart]],'返回飞行');
+  const finish=done?`\n\n尾声：${ending==='live'?'小风把自己的名字写回落款。五个人收起各自的明天，不再替青岚回答。':'四片残页与青岚的最后一页一起挂上归风灯。每个人都只签自己的名字，也能亲手更正。'}`:'';
+  panel('story','退回的信与沿途回声',`四封退信原本都被阿霁扣下，四片残页却把五个人重新带回灯下。走到这里，你听见的不是青岚还活着的回声，而是每个人藏了七年的那一句话。\n\n${echoes.join('\n\n')||'旧邮包安静地靠在窗边。四封退信还在等你回答。'}${finish}`,[['打开航线图',chart]],'返回飞行');
 }
 function chart(){
  panel('chart','风邮航线图',`已留下银信回应 ${got.size} / 4。选一座岛作为目的地，点「自动领航」可以跟随航线飞行。`+ (done?`\n本次尾声：${endingName()}`:''),[
@@ -4158,9 +4156,9 @@ function nextGoal(){
 }
 function finale(){
  const privateFinal=letterReply(4)?.id==='survive';
-  panel('finale','五把椅子，一张明天',`归风灯下摆着五把椅子。麦穗带来一锅没熄火的面，澜把停桥表压在灯脚，绯栀抱着拆下的英雄牌，阿霁把改戳器放在桌子中央。没有人坐主位。\n\n小风把七封假信推到灯下：“这七年，我借姐姐的名字给你们写信。每一声‘明天见’都是我写的。”\n\n阿霁没有躲开：“青岚留下的桥门预警，最早寄到我手里。我扣下它，又把退信盖成明天。我怕你们知道以后，就不再需要我。”\n\n麦穗、澜和绯栀也各自说出藏了七年的那一页。灯下没有谁替谁辩解。\n\n小风从假信最底下抽出青岚真正没寄出的那一页：“我怕被你们忘记。可爱不该靠害怕留住。”\n\n${privateFinal?'四只纸袋摆在每把椅子前，封口分别写着收信人的真名。':'四张退信和预警已经挂上灯门，风正等五个人说出最后一句话。'}`,[
-    ['先把小风的名字写回落款：取消“明天”邮戳，让每个人自己决定何时开口',()=>resolveEnding('live')],
-    ['让青岚未寄出的那一页被听见：公开预警，每个人只签自己那一页',()=>resolveEnding('carry')]
+   panel('finale','五把椅子，一张明天',`归风灯下摆着五把椅子。麦穗带来一锅没熄火的面，澜把撕下的值班页压在灯脚，绯栀抱着拆下的英雄牌，阿霁把四封退信和最后一片残页摆在桌子中央。没有人坐主位。\n\n四片残页拼在一起，露出青岚没寄出的最后一页：“小风，别把明天过成我的回信。想我时，就替自己活出一个值得寄回来的今天。”\n\n阿霁先开口：“七年前，我在星帆灯塔守夜班收音机。青岚喊了三遍桥灯，前两声我都听见了，第三声才按下转发键。后来我怕你读完最后一页就再也不来灯塔，把它撕成四片，夹进退信里。”\n\n麦穗、澜和绯栀也各自说出藏了七年的那一页。没有人替谁辩解，也没有谁再借青岚的名字说话。\n\n小风把七年的假信放到灯下：“我学姐姐写字，以为只要落款还是青岚，你们就不会散。可青岚最后写的是‘明天’，不是让我们把今晚过一辈子。”\n\n${privateFinal?'五个人决定先把最后一页留在木盒里，天亮后再各自决定怎样开口。':'四张退信和青岚的最后一页已经摆在灯下，风正等五个人决定：哪些话今晚就说，哪些明天由本人亲自更正。'}`,[
+    ['先把自己的名字写回落款：五个人收起各自的明天，不再替谁决定',()=>resolveEnding('live')],
+    ['把青岚的最后一页挂上归风灯：让整座群岛一起读完她的告别',()=>resolveEnding('carry')]
   ],'再听一会儿',false,{name:'归风灯',role:'五个人的同一张桌',tag:'05 / 05',color:'#b45f42',avatar:'灯'});
 }
 function resolveEnding(kind){
@@ -4169,12 +4167,12 @@ function resolveEnding(kind){
  const title=endingName(kind);
  const publicCount=[1,2,3,4].filter(j=>['admit','publish','release','shared'].includes(replies[j])).length;
  const privateFinal=replies[4]==='survive';
-  const record=publicCount===4?'四段旧事都已经见光，但每一页都留着本人更正的空白。':publicCount===0?'四段旧事暂时留在各自手里，开口的时间已由本人写下。':`四段旧事里，${publicCount} 段已经见光，另外 ${4-publicCount} 段由当事人自己保管，也由本人写下开口的时间。`;
-  const livePages=privateFinal?'四只纸袋仍各自收在椅边，封口日期由收信人亲手写下。':'灯门上已有的纸页被留了下来，每一页都补上本人签名和“可以更正”的空白。';
-  const openPages=privateFinal?'四只纸袋被同时拆开，里面的退信、预警和那张发白的纸页按真名依次摆在桌上。':'灯门上已有的纸页被重新取下核对，再和青岚的预警、未寄出的那一页一起挂回去。';
+   const record=publicCount===4?'四段旧事都已经见光，但每一页都留着本人亲口更正的余地。':publicCount===0?'四段旧事暂时留在各自手里，开口的日期已由本人写下。':`四段旧事里，${publicCount} 段已经见光，另外 ${4-publicCount} 段由当事人自己保管，也由本人写下开口的日期。`;
+   const livePages=privateFinal?'木盒里，四片残页拼成的最后一页由五个人分别签名，盒盖没有上锁。':'归风灯下，四封退信、七秒录音、四十秒值班页和阿霁的广播记录都留出了本人更正的空白。';
+   const openPages=privateFinal?'四片残页先由五个人亲手拼合；第二天，他们一起把最后一页、原始值班页、完整录音和阿霁的夜班记录挂上归风灯。':'归风灯下，四封退信、四片残页、原始值班页、完整录音和阿霁的夜班记录并排挂起。';
  const body=live
-    ?`小风先在一张空白纸上写下自己的名字，不再在落款处添上“青岚”。随后，你把改戳器上的“明天”拨到空白，没有把它盖在任何人的信上。从今夜起，“明天”不再是一枚替他们决定的邮戳。\n\n麦穗拿走自己的退信，澜收起停桥记录，绯栀抱着完整录音，阿霁把钥匙挂回胸前。没有人要求谁今晚就公开，也没有人再替青岚说“她不会怕”。\n\n${livePages}天亮时，面锅重新冒热气。五把椅子都有人坐，灯没有照出归来的影子，只照见五个人终于用自己的名字，收下各自的明天。\n\n${record}${routeReflection()}\n\n航行 ${Math.round(travel)} 米，穿越 ${rings.size} 个风环。自由巡游已解锁。`
-    :`小风先把青岚没寄出的那一页挂上归风灯，又把七封假信的落款一笔一笔改成自己的名字。阿霁站到灯下，读完扣下的桥门预警，一个字也没有跳过。\n\n麦穗只签麦穗，澜只签澜，绯栀只签绯栀，阿霁只签阿霁；每一页下方都留着同一行小字：“本人可以更正。”轮到小风时，你在假信旁签下自己的名字，也写下七年的名字借用。\n\n${openPages}天黑以前，风把预警和原信带出总站。蓝铃桥开始检修，航校把完整记录印进教室。有人责备，也有人只在退信下写了一句“我听见了”。青岚第一次被五个人完整地听见，却没有被谁写成完人。\n\n${record}${routeReflection()}\n\n航行 ${Math.round(travel)} 米，穿越 ${rings.size} 个风环。自由巡游已解锁。`;
+    ?`小风先在一张空白纸上写下自己的名字，不再在落款处添上“青岚”。你把邮戳钟上的“明天”拨到空白，没有把它盖在任何人的信上。从今夜起，“明天”不再是一枚替谁决定何时开口的印章。\n\n麦穗收好七年的草稿，澜把四十秒值班页折回桥灯盒，绯栀将完整母带放回牌背，阿霁把四封退信和最后一页收进木盒。没有人被要求今晚就向整座群岛交代，也没有人再替青岚说“她不会怕”。\n\n${livePages}天亮时，面锅重新冒热气。五把椅子都有人坐，灯没有照出归来的影子，只照见五个人终于用自己的名字，收下各自的明天。\n\n${record}${routeReflection()}\n\n航行 ${Math.round(travel)} 米，穿越 ${rings.size} 个风环。自由巡游已解锁。`
+    :`小风先把青岚没寄出的最后一页翻到正面，又把七年的假信落款一笔一笔改回自己的名字。阿霁站到灯下，读完扣下的四封退信，也读完那晚迟接的三声呼叫。\n\n麦穗只签麦穗，澜只签澜，绯栀只签绯栀，阿霁只签阿霁；每一页下方都留着同一行小字：“本人可以更正。”轮到小风时，你在七年的假信旁签下真名，也写下那句一直没敢说的话：“我想她，但我会替自己活。”\n\n${openPages}天亮以前，风把最后一页和四封退信带出总站。蓝铃桥开始检修，航校把完整录音印进教室。有人责备，也有人只在退信下写了一句“我听见了”。青岚第一次被五个人完整地听见，却没有被谁写成完人。她留给小风的明天，也从这一夜真正开始。\n\n${record}${routeReflection()}\n\n航行 ${Math.round(travel)} 米，穿越 ${rings.size} 个风环。自由巡游已解锁。`;
   panel('ending',title,body,[['返回标题',home]],'继续自由飞行',false,{name:name||'小风',role:'夜邮飞行员 · 第七年',tag:'END',color:live?'#b45f42':'#176c7d',avatar:'风'});
  sdk?.lifecycle?.gameplayStop?.();
 }
